@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  --ct-bg: #FFFFFF;
+  --ct-bg-2: #F4F4F4;
+  --ct-surface: #FFFFFF;
+  --ct-dark: #141414;
+  --ct-dark-2: #222222;
+  --ct-dark-3: #2E2E2E;
+  --ct-ink: #1C1C1C;
+  --ct-ink-2: #4A4A4A;
+  --ct-muted: #767676;
+  --ct-rule: #E8E8E8;
+  --ct-rule-2: #D4D4D4;
+  --ct-crimson: #C83232;
+  --ct-crimson-hover: #A62626;
+  --ct-accent: #1B6B4A;
+  --ct-accent-hover: #135238;
+  --ct-accent-soft: #EBF5F0;
+  --ct-danger: #C83232;
+  --ct-radius: 2px;
+}
+
+@theme inline {
+  --color-background: var(--ct-bg);
+  --color-foreground: var(--ct-ink);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  color-scheme: light;
+  overflow-x: clip;
+  touch-action: manipulation;
+}
+
+body {
+  background-color: var(--ct-bg);
+  color: var(--ct-ink);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+.ct-display {
+  font-family: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.ct-body {
+  text-wrap: pretty;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.ct-photo-frame {
+  overflow: hidden;
+  background-color: var(--ct-bg-2);
+}
+
+.ct-photo-frame img {
+  transition: transform 420ms cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ct-product-card:hover .ct-photo-frame img {
+    transform: scale(1.04);
+  }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ct-crimson);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none;
+    transition: none;
+  }
+}
